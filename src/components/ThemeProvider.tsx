@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   createContext,
   useContext,
@@ -64,10 +65,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         <div className="site-loader" role="status" aria-label="Loading website">
           <div className="site-loader__content" aria-hidden="true">
             <span className="site-loader__mark">RRAP</span>
-            <img
+            <Image
               className="site-loader__clover"
               src="/favicon.png"
               alt=""
+              width={58}
+              height={58}
+              priority
             />
             <span className="site-loader__label">Loading</span>
             <span className="site-loader__track">

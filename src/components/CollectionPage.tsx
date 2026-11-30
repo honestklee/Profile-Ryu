@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export interface CollectionItem {
   title: string;
@@ -94,9 +95,11 @@ export default function CollectionPage({
                 }}
               >
                 {item.image ? (
-                  <img
+                  <Image
                     src={item.image}
                     alt={`${item.title} preview`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="absolute inset-0 h-full w-full object-contain p-3"
                   />
                 ) : (

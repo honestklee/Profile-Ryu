@@ -3,6 +3,8 @@ import CollectionPage, { type CollectionItem } from "@/components/CollectionPage
 
 export const metadata: Metadata = {
   title: "Certifications | RRAP",
+  description:
+    "Course certificates and English assessment credentials earned by Rizky Ryu Aditya Putra.",
 };
 
 const certifications: CollectionItem[] = [

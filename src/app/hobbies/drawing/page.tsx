@@ -4,6 +4,7 @@ import { hobbyWorks } from "@/data/hobbies/works";
 
 export const metadata: Metadata = {
   title: "Drawing | Hobbies | RRAP",
+  description: "Character studies and 3D drawing artwork by Rizky Ryu Aditya Putra.",
 };
 
 export default function DrawingPage() {

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { HobbyWork } from "@/data/hobbies/works";
 
@@ -25,10 +26,12 @@ export default function HobbyWorkCard({ work }: HobbyWorkCardProps) {
       }}
     >
       <div className="group relative aspect-video overflow-hidden bg-[var(--color-bg-secondary)]">
-        <img
+        <Image
           key={slide.image}
           src={slide.image}
           alt={slide.alt}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="h-full w-full animate-[fadeSlideUp_350ms_ease-out] object-cover"
         />
         {work.slides.length > 1 && (

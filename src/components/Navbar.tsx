@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { label: "PROFILE", href: "#profile" },
@@ -11,17 +11,17 @@ const navItems = [
 
 export default function Navbar() {
   const [visible, setVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      setVisible(currentScrollY < lastScrollY || currentScrollY < 100);
-      setLastScrollY(currentScrollY);
+      setVisible(currentScrollY < lastScrollY.current || currentScrollY < 100);
+      lastScrollY.current = currentScrollY;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -33,6 +33,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Primary navigation"
       className="fixed left-0 top-0 z-50 flex items-center gap-5 px-4 pb-6 pt-6 transition-all duration-500 sm:gap-12 sm:px-10 sm:pb-8 sm:pt-10"
       style={{
         opacity: visible ? 1 : 0,

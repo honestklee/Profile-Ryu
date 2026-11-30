@@ -1,4 +1,6 @@
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer
       className="relative z-10 py-10 text-center"
@@ -9,7 +11,7 @@ export default function Footer() {
       }}
     >
       <p className="text-sm tracking-wide">
-        &copy; 2025 Ryu Aditya. All rights reserved.
+        &copy; {currentYear} Ryu Aditya. All rights reserved.
       </p>
     </footer>
   );

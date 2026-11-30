@@ -3,12 +3,14 @@ import CollectionPage, { type CollectionItem } from "@/components/CollectionPage
 
 export const metadata: Metadata = {
   title: "Hobbies | RRAP",
+  description:
+    "Creative work and hobbies by Rizky Ryu Aditya Putra, including drawing, design, and video editing.",
 };
 
 const hobbies: CollectionItem[] = [
   {
     title: "Drawing",
-    description: "Sketching ideas and creating visual artwork and I'm interested in.",
+    description: "Sketching ideas and creating visual artwork.",
     label: "Creative",
     mark: "DRAW",
     accent: "#f0a5a5",

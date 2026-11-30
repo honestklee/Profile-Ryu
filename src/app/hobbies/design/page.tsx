@@ -4,6 +4,7 @@ import { hobbyWorks } from "@/data/hobbies/works";
 
 export const metadata: Metadata = {
   title: "Design | Hobbies | RRAP",
+  description: "Visual and interface design work by Rizky Ryu Aditya Putra.",
 };
 
 export default function DesignPage() {
