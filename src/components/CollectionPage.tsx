@@ -166,7 +166,15 @@ export default function CollectionPage({
                       fontFamily: "var(--font-body)",
                     }}
                   >
-                    View works <span aria-hidden="true">→</span>
+                    {/^https?:\/\//i.test(item.href) ? (
+                      <>
+                        Visit website <span aria-hidden="true">↗</span>
+                      </>
+                    ) : (
+                      <>
+                        View works <span aria-hidden="true">→</span>
+                      </>
+                    )}
                   </span>
                 )}
 
@@ -223,6 +231,21 @@ export default function CollectionPage({
               </div>
               </article>
             );
+
+            if (item.href && /^https?:\/\//i.test(item.href)) {
+              return (
+                <a
+                  key={`${item.title}-${index}`}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group block rounded-2xl transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-text-secondary)] ${equalItemHeights ? "h-full" : ""}`}
+                  aria-label={`Visit ${item.title} website`}
+                >
+                  {card}
+                </a>
+              );
+            }
 
             return item.href ? (
               <Link
